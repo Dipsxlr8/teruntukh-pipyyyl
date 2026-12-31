@@ -58,7 +58,6 @@ button,.grid button{color:var(--paper);background:var(--ink)}
 .photo{color:var(--ink);background:#d6e8f8}
 @font-face{font-family:Surat;src:url(font2.ttf),url(font2.otf),url(font2.woff2)}
 #letter{font-family:Surat,Nunito,sans-serif}
-/* tekstur */
 body{background-color:#a9cbe8;background-image:radial-gradient(#ffffff99 2px,transparent 2.5px),radial-gradient(#ffffff66 1.5px,transparent 2px),linear-gradient(160deg,#c4ddf2,#8fb8de);background-size:28px 28px,28px 28px,100% 100%;background-position:0 0,14px 14px,0 0;background-attachment:scroll}
 section.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"),linear-gradient(#2f527512 1px,transparent 1px),linear-gradient(90deg,#2f527512 1px,transparent 1px);background-size:120px 120px,22px 22px,22px 22px}
 .card{position:relative;box-shadow:0 6px 14px #2f527540;background-image:repeating-linear-gradient(45deg,#ffffff0d 0 6px,transparent 6px 12px)}
@@ -66,7 +65,6 @@ section.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 #letter{box-shadow:none;background-image:none}
 #letter::before{display:none}
 button{box-shadow:0 4px 0 #1d3550}
-/* transisi beda tiap halaman */
 #m>section.on:nth-of-type(2){animation-name:geser}
 #m>section.on:nth-of-type(3){animation-name:balik}
 #m>section.on:nth-of-type(4){animation-name:putar}
@@ -84,7 +82,6 @@ button{box-shadow:0 4px 0 #1d3550}
 @keyframes pop2{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.06)}}
 body{overflow-x:hidden}
 .fx{position:fixed;pointer-events:none;z-index:20;white-space:nowrap}
-/* wraped pas satu layar HP */
 main:has(#akhir.on){padding-top:14px;padding-bottom:14px}
 #akhir{padding:12px}
 #akhir h2{font-size:min(34px,5vh);margin-bottom:10px}
@@ -95,7 +92,6 @@ main:has(#akhir.on){padding-top:14px;padding-bottom:14px}
 #hasilku .card:has(.photo){grid-column:1/-1}
 #hasilku .photo{aspect-ratio:auto;height:26vh}
 #hasilku .photo img{object-fit:contain}
-/* pilihan warna */
 #tema{position:fixed;right:0;top:45%;z-index:30;width:22px;height:34px;margin:0;padding:0;border-radius:12px 0 0 12px;font-size:11px;opacity:.45;box-shadow:none}
 html.merah{--bg:#8c3b40;--paper:#f7ebe6;--ink:#7a2e35;--gold:#7a2e35;--pink:#7a2e35}
 html.merah body{background-color:#8c3b40;background-image:radial-gradient(#ffffff40 2px,transparent 2.5px),radial-gradient(#ffffff26 1.5px,transparent 2px),linear-gradient(160deg,#9b484d,#702c32)}
@@ -125,7 +121,6 @@ html.merah .fx path:first-child{stroke:#c4686e}
 <section id="akhir"><h2>Wrapped versi kamuu</h2><div id="hasilku"></div><p>Screenshot terus kirim ke aku yaaa :3</p></section>
 </main>
 <script>
-// GANTI ISI DI SINI
 const recap=[["Waktuu pertama kitaa kenall","Akuu sukaa tawuuu momen kitaa pertamaa kalii mulaai dekettt :3"],["kata tahun ini","kamuuu comeel sangaaat"],["laguu ini","Ini laguuu menggambarkan kamu dan aku EHEHE"]];
 const photos=[["foto1.jpg","ingaat ini nggaaaa kamuu"],["foto2.jpg","akuu sukaa pas kitaaa disinii kita mulaii dekaat"],["foto3.jpg","kitaa belajar barenggg soaaal iniii ehehehee"]];
 const gifts=["unlimited pelukan","Loveee youuu","kitaa meet yaaa","akuu berjanji samaa kamuuu akuu akan terus samaa kamuu salam dari J :3"];
@@ -148,7 +143,7 @@ function replay(id){const e=$(id);e.classList.remove("in");void e.offsetWidth;e.
 $("more").onclick=()=>{p=(p+1)%photos.length;show()};show();
 gifts.forEach((g,k)=>{const b=document.createElement("button");b.className="big";b.textContent="2027"[k];b.onclick=()=>{$("got").textContent=g;replay("got");burst()};$("gifts").append(b)});
 $("letter").textContent=letter;
-// tanggal jadian (contoh) dan alasan, ganti punyamu
+
 const jadian="2026-12-06",reasons=["suara kamu bikin cape aku hilangg","Kamu sabar banget sama aku","kamu suka ngerjain aku aku majok","Kamu bikin aku mau jadi lebih baik"];
 $("days").textContent=Math.floor((Date.now()-new Date(jadian))/864e5)+" hari bareng kamu";
 let r=0;$("jar").onclick=()=>{$("why").textContent=reasons[r++%reasons.length];replay("why");burst()};
@@ -156,12 +151,10 @@ setInterval(()=>{const h=document.createElement("span");h.className="h";h.textCo
 $("later").onclick=()=>{$("q").textContent="Boleh, aku tunggu jawabanmu."};
 const c=$("sc"),x=c.getContext("2d");x.fillStyle="#8fbce6";x.fillRect(0,0,300,150);x.fillStyle="#fff";x.textAlign="center";x.font="700 18px sans-serif";x.fillText("Gosok di sini",150,80);x.globalCompositeOperation="destination-out";
 c.onpointermove=c.onpointerdown=e=>{if(!e.buttons&&e.pointerType==="mouse")return;const b=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-b.left)*300/b.width,(e.clientY-b.top)*150/b.height,22,0,7);x.fill()};
-// ISI DUA INI DARI CLOUDINARY
 const CLOUD="ogkzurro",PRESET="pipygitabest";
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;$("mine").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Foto pilihanmu">`;burst();const b=$("send");if(CLOUD&&PRESET){b.hidden=false;b.disabled=false;b.textContent="bagi kebahagiaan:3";$("nx").hidden=true;b.onclick=async()=>{b.disabled=true;b.textContent="Mengirim…";try{const d=new FormData();d.append("file",f);d.append("upload_preset",PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:d});if(!r.ok)throw new Error((await r.json()).error.message);b.hidden=true;$("nx").hidden=false}catch(err){b.disabled=false;b.textContent="Gagal: "+err.message;$("nx").hidden=false}}}else if(navigator.canShare&&navigator.canShare({files:[f]})){b.hidden=false;b.onclick=()=>navigator.share({files:[f]}).then(()=>{b.hidden=true;$("nx").hidden=false}).catch(()=>{$("nx").hidden=false})}else{$("nx").hidden=false}};
 document.querySelector("[data-next]").addEventListener("click",()=>$("song").play().catch(()=>{}));
 function tick(){const t=Math.max(0,new Date(2027,0,1)-Date.now())/1000|0;$("cd").textContent=t?`${t/3600|0}j ${t/60%60|0}m ${t%60}d menuju 2027`:"Selamat datang, 2027!"}tick();setInterval(tick,1000);
-// efek bergantian + jejak jari
 let fxN=0,lastT=0;
 function bit(X,Y,txt,size,frames,dur,delay){const t=document.createElement("span");t.className="fx";t.textContent=txt;t.style.cssText=`left:${X}px;top:${Y}px;font-size:${size}px;color:#e8739a;opacity:0`;document.body.append(t);t.animate(frames,{duration:dur,delay:delay||0,easing:"ease-out"}).onfinish=()=>t.remove()}
 function efek(m,X,Y){const c="translate(-50%,-50%) ";
@@ -197,7 +190,6 @@ function tekan(k){if(kunci)return;nyala(k);if(k!==urut[langkah]){kunci=true;best
 if(++langkah<urut.length)return;kunci=true;if(urut.length<12){setTimeout(ronde,600);return}
 best=12;$("lihat").hidden=false;$("menang").textContent="GILAAA kamuu menang! Hadiahnyaa hatikuuu, love youuu pipyyy";for(let j=0;j<6;j++)setTimeout(burst,j*400)}
 $("mulai").onclick=()=>{$("mulai").hidden=true;urut=[];ronde()};
-// rangkuman hasil dia
 let best=0,ulang=0,salah=0,alasan=0,jawab="belum dijawab";const hadiah=new Set();
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
 if(t.id==="salah")salah++;if(t.id==="jar")alasan++;if(t.id==="yes")jawab="Mau! \u2665";if(t.id==="later")jawab="Hmm, pikir dulu";
@@ -205,7 +197,6 @@ if(t.parentElement.id==="gifts")hadiah.add(t.textContent+"-"+[...t.parentElement
 if(t.id==="lihat"){const foto=$("mine").querySelector("img");
 $("hasilku").innerHTML=(foto?`<div class="card"><div class="photo"><img src="${foto.src}" alt="Foto pilihanmu"></div><b>Foto pilihanmu</b></div>`:"")+
 [["Salah pilih pipi",salah+" kali"],["Alasan yang dibuka",alasan+" kali"],["Angka 2027 yang dibuka",hadiah.size+" dari 4"],["Jawaban kamuu",jawab],["Level game tertinggi",best||ulang?best+" / 12":"belum main"],["Ngulang game",ulang+" kali"]].map(([a,b])=>`<div class="card">${a}<b>${b}</b></div>`).join("")}},true);
-// ganti warna: soft blue atau merah doff
 const akar=document.documentElement;
 try{if(localStorage.getItem("tema")==="merah")akar.classList.add("merah")}catch{}
 $("tema").onclick=()=>{const m=akar.classList.toggle("merah");try{localStorage.setItem("tema",m?"merah":"biru")}catch{}};
