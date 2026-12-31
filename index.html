@@ -101,7 +101,7 @@ $("later").onclick=()=>{$("q").textContent="Boleh, aku tunggu jawabanmu."};
 const c=$("sc"),x=c.getContext("2d");x.fillStyle="#8fbce6";x.fillRect(0,0,300,150);x.fillStyle="#fff";x.textAlign="center";x.font="700 18px sans-serif";x.fillText("Gosok di sini",150,80);x.globalCompositeOperation="destination-out";
 c.onpointermove=c.onpointerdown=e=>{if(!e.buttons&&e.pointerType==="mouse")return;const b=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-b.left)*300/b.width,(e.clientY-b.top)*150/b.height,22,0,7);x.fill()};
 // ISI DUA INI DARI CLOUDINARY
-const CLOUD="",PRESET="";
+const CLOUD="ogkzurro",PRESET="pipygitabest";
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;$("mine").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Foto pilihanmu">`;burst();const b=$("send");if(CLOUD&&PRESET){b.hidden=false;b.disabled=false;b.textContent="Kirim ke aku";b.onclick=async()=>{b.disabled=true;b.textContent="Mengirim…";try{const d=new FormData();d.append("file",f);d.append("upload_preset",PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:d});if(!r.ok)throw 0;b.textContent="Terkirim ♥"}catch{b.disabled=false;b.textContent="Gagal, coba lagi"}}}else if(navigator.canShare&&navigator.canShare({files:[f]})){b.hidden=false;b.onclick=()=>navigator.share({files:[f]}).catch(()=>{})}};
 document.querySelector("[data-next]").addEventListener("click",()=>$("song").play().catch(()=>{}));
 function tick(){const t=Math.max(0,new Date(2027,0,1)-Date.now())/1000|0;$("cd").textContent=t?`${t/3600|0}j ${t/60%60|0}m ${t%60}d menuju 2027`:"Selamat datang, 2027!"}tick();setInterval(tick,1000);
