@@ -71,7 +71,7 @@ button,.grid button{color:var(--paper);background:var(--ink)}
 <audio id="song" src="lagu.mp3" loop></audio>
 </main>
 <script>
-// GANTI ISI DI SINI
+
 const recap=[["Waktuu pertama kitaa kenall","Akuu sukaa tawuuu momen kitaa pertamaa kalii mulaai dekettt :3"],["kata tahun ini","kamuuu comeel sangaaat"],["laguu ini","Ini laguuu menggambarkan kamu dan aku EHEHE"]];
 const photos=[["foto1.jpg","ingaat ini nggaaaa kamuu"],["foto2.jpg","akuu sukaa pas kitaaa disinii kita mulaii dekaat"],["foto3.jpg","kitaa belajar barenggg soaaal iniii ehehehee"]];
 const gifts=["unlimited pelukan","Loveee youuu","kitaa meet yaaa","akuu berjanji samaa kamuuu akuu akan terus samaa kamuu salam dari J :3"];
@@ -94,7 +94,6 @@ function replay(id){const e=$(id);e.classList.remove("in");void e.offsetWidth;e.
 $("more").onclick=()=>{p=(p+1)%photos.length;show()};show();
 gifts.forEach((g,k)=>{const b=document.createElement("button");b.className="big";b.textContent="2027"[k];b.onclick=()=>{$("got").textContent=g;replay("got");burst()};$("gifts").append(b)});
 $("letter").textContent=letter;
-// tanggal jadian (contoh) dan alasan, ganti punyamu
 const jadian="2026-12-06",reasons=["suara kamu bikin cape aku hilangg","Kamu sabar banget sama aku","kamu suka ngerjain aku aku majok","Kamu bikin aku mau jadi lebih baik"];
 $("days").textContent=Math.floor((Date.now()-new Date(jadian))/864e5)+" hari bareng kamu";
 let r=0;$("jar").onclick=()=>{$("why").textContent=reasons[r++%reasons.length];replay("why");burst()};
@@ -102,7 +101,6 @@ setInterval(()=>{const h=document.createElement("span");h.className="h";h.textCo
 $("later").onclick=()=>{$("q").textContent="Boleh, aku tunggu jawabanmu."};
 const c=$("sc"),x=c.getContext("2d");x.fillStyle="#8fbce6";x.fillRect(0,0,300,150);x.fillStyle="#fff";x.textAlign="center";x.font="700 18px sans-serif";x.fillText("Gosok di sini",150,80);x.globalCompositeOperation="destination-out";
 c.onpointermove=c.onpointerdown=e=>{if(!e.buttons&&e.pointerType==="mouse")return;const b=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-b.left)*300/b.width,(e.clientY-b.top)*150/b.height,22,0,7);x.fill()};
-// ISI DUA INI DARI CLOUDINARY
 const CLOUD="ogkzurro",PRESET="pipygitabest";
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;$("mine").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Foto pilihanmu">`;burst();const b=$("send");if(CLOUD&&PRESET){b.hidden=false;b.disabled=false;b.textContent="Kirim ke aku";b.onclick=async()=>{b.disabled=true;b.textContent="Mengirim…";try{const d=new FormData();d.append("file",f);d.append("upload_preset",PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:d});if(!r.ok)throw new Error((await r.json()).error.message);b.textContent="Terkirim ♥"}catch(err){b.disabled=false;b.textContent="Gagal: "+err.message}}}else if(navigator.canShare&&navigator.canShare({files:[f]})){b.hidden=false;b.onclick=()=>navigator.share({files:[f]}).catch(()=>{})}};
 document.querySelector("[data-next]").addEventListener("click",()=>$("song").play().catch(()=>{}));
