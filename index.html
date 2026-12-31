@@ -125,7 +125,7 @@ $("letter").textContent=letter;
 const jadian="2026-12-06",reasons=["suara kamu bikin cape aku hilangg","Kamu sabar banget sama aku","kamu suka ngerjain aku aku majok","Kamu bikin aku mau jadi lebih baik"];
 $("days").textContent=Math.floor((Date.now()-new Date(jadian))/864e5)+" hari bareng kamu";
 let r=0;$("jar").onclick=()=>{$("why").textContent=reasons[r++%reasons.length];replay("why");burst()};
-setInterval(()=>{const h=document.createElement("span");h.className="h";h.textContent="♥";h.style.left=Math.random()*95+"%";h.style.fontSize=12+Math.random()*16+"px";document.body.append(h);setTimeout(()=>h.remove(),6000)},700);$("yes").onclick=()=>{$("q").textContent="Yeay! Sampai ketemu di 2027 ♥";$("later").hidden=true;for(let k=0;k<5;k++)setTimeout(burst,k*400)};
+setInterval(()=>{const h=document.createElement("span");h.className="h";h.textContent="♥";h.style.left=Math.random()*95+"%";h.style.fontSize=12+Math.random()*16+"px";document.body.append(h);setTimeout(()=>h.remove(),6000)},700);$("yes").onclick=()=>{$("q").textContent="YEYAAAAAAAATTTY HAPPY NEWYEAR SAYAAANGGG Sampai ketemu di 2027 🫶";$("later").hidden=true;for(let k=0;k<5;k++)setTimeout(burst,k*400)};
 $("later").onclick=()=>{$("q").textContent="Boleh, aku tunggu jawabanmu."};
 const c=$("sc"),x=c.getContext("2d");x.fillStyle="#8fbce6";x.fillRect(0,0,300,150);x.fillStyle="#fff";x.textAlign="center";x.font="700 18px sans-serif";x.fillText("Gosok di sini",150,80);x.globalCompositeOperation="destination-out";
 c.onpointermove=c.onpointerdown=e=>{if(!e.buttons&&e.pointerType==="mouse")return;const b=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-b.left)*300/b.width,(e.clientY-b.top)*150/b.height,22,0,7);x.fill()};
